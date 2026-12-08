@@ -20,7 +20,7 @@ O **SUNTX** gera o sinal composto **MPX a 192 kHz** (áudio estéreo, piloto de 
 
 ## Download
 
-**[⬇ Baixar a versão mais recente](https://github.com/suneaterdark/SUNTX/releases/latest)**: abra a Release e baixe o `SUNTX-Setup-3.12.0.exe`.
+**[⬇ Baixar a versão mais recente](https://github.com/suneaterdark/SUNTX/releases/latest)**: abra a Release e baixe o `SUNTX-Setup-3.12.0.exe`. Conheça o programa na [página do SUNTX](https://suneaterdark.github.io/SUNTX/).
 
 - Instala só para o seu usuário, sem pedir administrador, e já traz o FFmpeg junto.
 - Rodar o instalador de novo atualiza o programa e mantém as configurações.
@@ -76,7 +76,7 @@ O manual completo (`LEIAME.md`) é instalado junto com o programa.
 
 ## Página do projeto
 
-A página de divulgação está em [`docs/index.html`](docs/index.html).
+**[https://suneaterdark.github.io/SUNTX/](https://suneaterdark.github.io/SUNTX/)**
 
 ---
 
