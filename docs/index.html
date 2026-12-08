@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUNTX · Gerador RDS e MPX 192 kHz para rádios FM</title>
+<meta name="description" content="SUNTX gera o sinal MPX completo a 192 kHz (estéreo, piloto 19 kHz e RDS 57 kHz) no Windows, com RadioText automático, RT+, clima, trânsito e processador de áudio multibanda.">
+<meta property="og:title" content="SUNTX · RDS / MPX 192 kHz">
+<meta property="og:description" content="Gerador de MPX estéreo com RDS completo e processador de áudio para rádios FM. Grátis para Windows.">
+<meta property="og:image" content="img/live.webp">
+<meta name="theme-color" content="#0e0f10">
+<link rel="icon" href="img/icon.png">
+<style>
+:root {
+  --bg: #0b0c0d; --bg2: #101113; --s1: #15171a; --s2: #1b1d21; --s3: #24272c;
+  --line: #24272b; --line2: #33373c;
+  --text: #ece8df; --muted: #a29e95; --faint: #6c6963;
+  --blue: #2f86d6; --blue-hi: #5aa6ee; --green: #22b07d; --amber: #e3a03c; --cyan: #3fb3c2; --red: #e5484d;
+  --ui: "Bahnschrift", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --cond: "Bahnschrift SemiCondensed", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --wrap: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
+.eyebrow { font: 600 12px var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--blue-hi); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 16px; height: 10px; background: linear-gradient(115deg, transparent 0 30%, var(--blue) 30% 44%, transparent 44% 58%, var(--green) 58% 72%, transparent 72%); }
+h1, h2, h3 { font-family: var(--ui); margin: 0; letter-spacing: -.01em; }
+h2 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; margin: 14px 0 14px; font-weight: 600; }
+.lead { color: var(--muted); font-size: 18px; max-width: 680px; margin: 0; }
+section { padding: 110px 0; position: relative; }
+section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+/* ---------- botões ---------- */
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 24px; border-radius: 3px; font: 600 15px var(--ui); text-decoration: none; letter-spacing: .02em; border: 1px solid transparent; transition: background .15s, border-color .15s, transform .15s; cursor: pointer; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--blue); color: #fff; box-shadow: 0 10px 30px -10px rgba(47,134,214,.7); }
+.btn-primary:hover { background: var(--blue-hi); transform: translateY(-1px); }
+.btn-ghost { border-color: var(--line2); color: var(--text); background: rgba(255,255,255,.02); }
+.btn-ghost:hover { border-color: var(--muted); }
+.btn small { font-weight: 400; opacity: .75; font-size: 13px; }
+
+/* ---------- topo ---------- */
+header.top { position: sticky; top: 0; z-index: 50; background: rgba(11,12,13,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; height: 68px; gap: 32px; }
+header.top .logo img { height: 22px; width: auto; }
+header.top nav { display: flex; gap: 26px; margin-left: auto; }
+header.top nav a { text-decoration: none; color: var(--muted); font-size: 14px; letter-spacing: .02em; }
+header.top nav a:hover { color: var(--text); }
+header.top .btn { height: 38px; padding: 0 16px; font-size: 14px; }
+
+/* ---------- hero ---------- */
+.hero { padding: 92px 0 0; overflow: hidden; text-align: center; }
+.hero::before { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(900px 420px at 50% -60px, rgba(47,134,214,.22), transparent 70%),
+  radial-gradient(500px 300px at 85% 30%, rgba(34,176,125,.10), transparent 70%); pointer-events: none; }
+.hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(700px 420px at 50% 20%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(700px 420px at 50% 20%, #000 20%, transparent 75%); opacity: .55; pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border: 1px solid var(--line2); border-radius: 99px; font-size: 13px; color: var(--muted); background: rgba(21,23,26,.7); text-decoration: none; }
+.pill b { background: var(--green); color: #06130e; border-radius: 99px; padding: 2px 10px; font: 700 11px var(--cond); letter-spacing: .1em; }
+.hero h1 { font-size: clamp(38px, 5.6vw, 70px); line-height: 1.04; font-weight: 600; margin: 26px auto 22px; max-width: 920px; }
+.hero h1 em { font-style: normal; background: linear-gradient(90deg, var(--blue-hi), var(--cyan) 55%, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .lead { margin: 0 auto; font-size: 19px; max-width: 720px; }
+.cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 36px 0 18px; }
+.meta { color: var(--faint); font-size: 13px; letter-spacing: .03em; }
+.meta span + span::before { content: "·"; margin: 0 10px; }
+.shot { margin: 64px auto 0; max-width: 1120px; position: relative; }
+.shot::before { content: ""; position: absolute; inset: 8% 6% -4%; background: radial-gradient(closest-side, rgba(47,134,214,.35), transparent); filter: blur(40px); z-index: -1; }
+.window { border: 1px solid var(--line2); border-radius: 8px 8px 0 0; overflow: hidden; background: var(--s1); box-shadow: 0 40px 90px -30px rgba(0,0,0,.9); }
+.window .bar { height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #121316; }
+.window .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--s3); }
+.window .bar span { margin-left: 10px; font: 12px var(--cond); color: var(--faint); letter-spacing: .08em; }
+.hero .shot .window { border-bottom: 0; mask-image: linear-gradient(#000 78%, transparent); -webkit-mask-image: linear-gradient(#000 78%, transparent); }
+
+/* ---------- números ---------- */
+.stats { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg2); }
+.stats .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+.stat { padding: 30px 22px; border-left: 1px solid var(--line); }
+.stat:first-child { border-left: 0; }
+.stat b { display: block; font: 600 30px var(--ui); letter-spacing: -.01em; }
+.stat b small { font-size: 16px; color: var(--muted); font-weight: 400; margin-left: 4px; }
+.stat span { color: var(--muted); font-size: 14px; }
+
+/* ---------- recursos ---------- */
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.card { background: var(--bg); padding: 32px 28px 30px; transition: background .2s; }
+.card:hover { background: var(--s1); }
+.card .ic { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line2); border-radius: 3px; margin-bottom: 22px; color: var(--blue-hi); background: linear-gradient(180deg, var(--s2), var(--s1)); }
+.card .ic svg { width: 20px; height: 20px; }
+.card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.card li { font: 600 11px var(--mono); color: var(--text); border: 1px solid var(--line2); padding: 3px 8px; border-radius: 2px; letter-spacing: .04em; }
+
+/* ---------- MPX ---------- */
+.mpx { margin-top: 10px; border: 1px solid var(--line); background: var(--s1); padding: 34px 34px 26px; border-radius: 4px; }
+.band-row { position: relative; height: 150px; border-bottom: 1px solid var(--line2); }
+.band { position: absolute; bottom: 0; border-radius: 3px 3px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 12px; font: 700 12px var(--cond); letter-spacing: .14em; }
+.band.lr { left: 0; width: 15.625%; height: 88%; background: linear-gradient(180deg, rgba(47,134,214,.55), rgba(47,134,214,.12)); color: var(--blue-hi); }
+.band.pilot { left: 19.4%; width: 1%; height: 70%; background: var(--amber); color: var(--amber); overflow: visible; }
+.band.pilot::after { content: "PILOTO"; position: absolute; top: -26px; white-space: nowrap; }
+.band.lmr { left: 23.96%; width: 31.25%; height: 62%; background: linear-gradient(180deg, rgba(63,179,194,.45), rgba(63,179,194,.08)); color: var(--cyan); }
+.band.rds { left: 57.8%; width: 4.2%; height: 38%; background: linear-gradient(180deg, rgba(34,176,125,.8), rgba(34,176,125,.2)); color: var(--green); overflow: visible; }
+.band.rds::after { content: "RDS"; position: absolute; top: -26px; }
+.band.rds span, .band.pilot span { display: none; }
+.axis { display: flex; justify-content: space-between; font: 12px var(--mono); color: var(--faint); margin-top: 8px; }
+.legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 30px; }
+.legend div { border-top: 2px solid; padding-top: 12px; }
+.legend b { display: block; font-size: 15px; }
+.legend span { color: var(--muted); font-size: 14px; }
+
+/* ---------- telas ---------- */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 22px; }
+.tabs button { background: transparent; border: 1px solid var(--line2); color: var(--muted); font: 500 14px var(--ui); padding: 10px 16px; border-radius: 3px; cursor: pointer; transition: all .15s; }
+.tabs button:hover { color: var(--text); border-color: var(--muted); }
+.tabs button[aria-selected="true"] { background: var(--text); color: #111; border-color: var(--text); }
+.viewer { display: grid; grid-template-columns: 1fr 300px; gap: 34px; align-items: start; }
+.viewer .window { border-radius: 6px; cursor: zoom-in; }
+.viewer .window img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; transition: opacity .25s; }
+.caption h3 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+.caption p { color: var(--muted); margin: 0 0 16px; }
+.caption ul { margin: 0; padding: 0; list-style: none; }
+.caption li { padding: 10px 0 10px 26px; border-top: 1px solid var(--line); position: relative; font-size: 15px; }
+.caption li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 10px; height: 6px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+
+/* ---------- processador ---------- */
+.chain { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 50px; counter-reset: s; }
+.chain span { counter-increment: s; border: 1px solid var(--line2); background: var(--s1); padding: 10px 14px 10px 12px; font-size: 14px; border-radius: 3px; display: inline-flex; align-items: center; gap: 10px; }
+.chain span::before { content: counter(s, decimal-leading-zero); font: 600 11px var(--mono); color: var(--blue-hi); }
+.presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.preset { border: 1px solid var(--line2); background: linear-gradient(180deg, var(--s1), var(--bg)); padding: 24px 22px; border-radius: 4px; position: relative; overflow: hidden; }
+.preset::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--c); }
+.preset .tag { font: 600 11px var(--cond); letter-spacing: .16em; color: var(--c); text-transform: uppercase; }
+.preset h3 { font-size: 21px; margin: 8px 0 10px; font-weight: 600; }
+.preset p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.eq { display: flex; align-items: flex-end; gap: 4px; height: 38px; margin-top: 20px; }
+.eq i { flex: 1; background: var(--c); opacity: .75; border-radius: 1px; }
+.note { margin-top: 26px; color: var(--muted); font-size: 15px; display: flex; gap: 12px; align-items: flex-start; border-left: 2px solid var(--green); padding: 4px 0 4px 16px; }
+
+/* ---------- RDS ---------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+th { font: 600 12px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+td:first-child { font: 600 14px var(--mono); color: var(--blue-hi); white-space: nowrap; }
+.list { list-style: none; padding: 0; margin: 26px 0 0; }
+.list li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); }
+.list li b { color: var(--text); font-weight: 600; }
+.list li svg { width: 18px; height: 18px; color: var(--green); margin-top: 3px; }
+
+/* ---------- passos ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 50px; }
+.step { border: 1px solid var(--line); padding: 28px 26px; border-radius: 4px; background: var(--bg); }
+.step .n { font: 600 13px var(--mono); color: var(--blue-hi); border: 1px solid var(--line2); width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; margin-bottom: 20px; }
+.step h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.step p { margin: 0; color: var(--muted); font-size: 15px; }
+.req { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 16px; }
+.req div { background: var(--bg); padding: 20px 22px; }
+.req b { display: block; font: 600 12px var(--cond); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 860px; margin: 40px auto 0; }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; font-size: 17px; font-weight: 500; position: relative; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font: 300 26px var(--ui); color: var(--muted); transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { margin: 0 0 22px; color: var(--muted); max-width: 760px; }
+code { font: 13px var(--mono); background: var(--s3); padding: 2px 6px; border-radius: 2px; color: #d6e6f5; }
+
+/* ---------- download ---------- */
+.final { text-align: center; overflow: hidden; }
+.final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(700px 360px at 50% 100%, rgba(47,134,214,.22), transparent 70%); pointer-events: none; }
+.final .wrap { position: relative; }
+.final img.icon { width: 76px; height: 76px; margin: 0 auto 26px; filter: drop-shadow(0 12px 30px rgba(47,134,214,.45)); }
+.final .lead { margin: 0 auto; }
+footer { border-top: 1px solid var(--line); padding: 34px 0 44px; color: var(--faint); font-size: 13px; }
+footer .wrap { display: flex; gap: 24px; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+footer img { height: 16px; width: auto; opacity: .8; }
+footer a { color: var(--muted); }
+
+/* ---------- lightbox ---------- */
+.lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,6,7,.92); display: none; place-items: center; padding: 30px; cursor: zoom-out; }
+.lb.on { display: grid; }
+.lb img { max-height: 92vh; width: auto; border: 1px solid var(--line2); border-radius: 4px; }
+
+/* ---------- animação ---------- */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 980px) {
+  header.top nav { display: none; }
+  header.top .btn { margin-left: auto; }
+  .stats .wrap { grid-template-columns: repeat(3, 1fr); }
+  .stat:nth-child(4) { border-left: 0; }
+  .stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+  .head, .split { grid-template-columns: 1fr; gap: 20px; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .viewer { grid-template-columns: 1fr; }
+  .presets { grid-template-columns: 1fr 1fr; }
+  .legend { grid-template-columns: 1fr 1fr; }
+  .req { grid-template-columns: 1fr 1fr; }
+  section { padding: 80px 0; }
+}
+@media (max-width: 620px) {
+  .grid, .presets, .steps, .req { grid-template-columns: 1fr; }
+  .stats .wrap { grid-template-columns: 1fr 1fr; }
+  .stat { border-left: 0 !important; border-top: 1px solid var(--line); }
+  .mpx { padding: 24px 16px 20px; }
+  .band { font-size: 10px; letter-spacing: .06em; }
+  .hero h1 { font-size: 38px; }
+  .cta .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-gh" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12h2l2-6 3 12 3-15 3 18 3-12 2 6h2"/></symbol>
+  <symbol id="i-rds" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 10h4M7 14h10M15 10h2"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/><circle cx="18.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3v18M12 3v18M18 3v18"/><rect x="4" y="13" width="4" height="3" rx=".5" fill="currentColor"/><rect x="10" y="7" width="4" height="3" rx=".5" fill="currentColor"/><rect x="16" y="15" width="4" height="3" rx=".5" fill="currentColor"/></symbol>
+  <symbol id="i-stream" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/><path d="M2 9a14 14 0 0 1 20 0"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="SUNTX"><img src="img/logo.png" alt="SUNTX" width="124" height="22"></a>
+    <nav aria-label="Seções">
+      <a href="#recursos">Recursos</a>
+      <a href="#telas">Telas</a>
+      <a href="#processador">Processador</a>
+      <a href="#rds">RDS</a>
+      <a href="#comecar">Começar</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/suneaterdark/SUNTX/releases/latest"><svg><use href="#i-dl"/></svg>Baixar</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <a class="pill" href="#novidades"><b>3.12</b> Painel em português, inglês e espanhol · preset de voz mais nítido</a>
+    <h1>O sinal completo da sua FM, <em>gerado no Windows</em></h1>
+    <p class="lead">O SUNTX gera o MPX estéreo a 192 kHz com piloto e RDS, coloca o nome da música no rádio do ouvinte sozinho e processa o áudio com presets prontos. Ligue a placa de som na entrada MPX do transmissor e pronto.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/suneaterdark/SUNTX/releases/latest"><svg><use href="#i-dl"/></svg>Baixar para Windows <small>v3.12.0</small></a>
+      <a class="btn btn-ghost" href="https://github.com/suneaterdark/SUNTX"><svg><use href="#i-gh"/></svg>Ver no GitHub</a>
+    </div>
+    <div class="meta"><span>Download gratuito</span><span>Windows 10 e 11 · 64 bits</span><span>Instalador de 105 MB</span><span>Não precisa de administrador</span></div>
+    <div class="shot">
+      <div class="window">
+        <div class="bar"><i></i><i></i><i></i><span>SUNTX · RDS / MPX 192 kHz</span></div>
+        <img src="img/live.webp" alt="Tela Ao vivo do SUNTX: PS e RadioText como aparecem no rádio, medidores de nível e espectro do MPX com L+R, piloto, L−R e RDS" width="1440" height="900">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>192<small>kHz</small></b><span>MPX gerado direto na placa</span></div>
+    <div class="stat"><b>57<small>kHz</small></b><span>RDS com RT+, CT, AF e ECC</span></div>
+    <div class="stat"><b>5<small>bandas</small></b><span>Processador com AGC e clipper</span></div>
+    <div class="stat"><b>4<small>presets</small></b><span>Do pop ao jornalismo</span></div>
+    <div class="stat"><b>3<small>idiomas</small></b><span>Português, inglês e espanhol</span></div>
+  </div>
+</div>
+
+<section id="recursos">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Recursos</span><h2>Tudo o que fica entre o seu áudio e o transmissor</h2></div>
+      <p class="lead">Um programa só, com uma janela própria, que roda na bandeja ao lado do relógio e não sai do ar quando você fecha a janela.</p>
+    </div>
+    <div class="grid rv">
+      <div class="card"><div class="ic"><svg><use href="#i-wave"/></svg></div><h3>MPX estéreo completo</h3><p>Áudio L+R e L−R, piloto de 19 kHz e subportadora RDS de 57 kHz somados a 192 kHz, com pré-ênfase de 50 ou 75 µs, limitador e controle de overshoot.</p><ul><li>ESTÉREO</li><li>MONO</li><li>SÓ RDS (SCA)</li></ul></div>
+      <div class="card"><div class="ic"><svg><use href="#i-rds"/></svg></div><h3>RDS de verdade</h3><p>PS fixo ou dinâmico, PTY, TA/TP, música/fala, lista de frequências alternativas, hora certa e código do país, com repetição reforçada quando a música troca.</p><ul><li>PI</li><li>PS</li><li>PTY</li><li>AF</li><li>CT</li><li>ECC</li><li>PTYN</li></ul></div>
+      <div class="card"><div class="ic"><svg><use href="#i-text"/></svg></div><h3>RadioText automático</h3><p>Lê o nome da música do streaming, de um arquivo de texto ou de um texto fixo e coloca no RadioText e no RT+, sincronizado com o áudio.</p><ul><li>RT</li><li>RT+</li><li>MAIÚSCULAS</li></ul></div>
+      <div class="card"><div class="ic"><svg><use href="#i-sliders"/></svg></div><h3>Processador multibanda</h3><p>AGC de duas bandas, equalizador, compressor de cinco bandas, controle de agudos e clipper final sobreamostrado. Quatro presets prontos e o ajuste Mais/Menos.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-stream"/></svg></div><h3>Streaming com reservas</h3><p>Puxa o áudio de Icecast ou Shoutcast, com buffer que se ajusta sozinho e links reserva. Se o principal cair, troca sem silêncio e volta quando ele se recupera.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-cloud"/></svg></div><h3>Clima, trânsito e hora</h3><p>Temperatura e previsão da hora atual, trânsito da cidade por raio e hora no PS, num rodízio que você monta e ordena como quiser.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-card"/></svg></div><h3>Placa de som a 192 kHz</h3><p>Saída WASAPI exclusiva, direto para a placa e sem o mixer do Windows, numa thread de áudio protegida e gerada 200 ms à frente. Também aceita a placa como entrada.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-lock"/></svg></div><h3>Feito para ficar no ar</h3><p>Inicia com o Windows já transmitindo, roda em prioridade alta, impede a suspensão do PC e tranca o painel com senha sem interromper o sinal.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-globe"/></svg></div><h3>De qualquer lugar da rede</h3><p>Abra o mesmo painel pelo celular ou outro computador da rede local, protegido pela senha do painel. Interface em português, inglês ou espanhol.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="mpx">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Anatomia do sinal</span><h2>O que sai da placa de som</h2></div>
+      <p class="lead">O mesmo espectro que o painel mostra ao vivo. Cada parte tem o seu nível ajustável e o painel soma tudo para você usar o desvio ao máximo, sem passar de 100%.</p>
+    </div>
+    <div class="mpx rv" role="img" aria-label="Espectro do MPX: L+R de 0 a 15 kHz, piloto em 19 kHz, L−R de 23 a 53 kHz e RDS em 57 kHz">
+      <div class="band-row">
+        <div class="band lr">L+R</div>
+        <div class="band pilot"><span>19k</span></div>
+        <div class="band lmr">L−R</div>
+        <div class="band rds"><span>57k</span></div>
+      </div>
+      <div class="axis"><span>0</span><span>16k</span><span>32k</span><span>48k</span><span>64k</span><span>80k</span><span>96 kHz</span></div>
+      <div class="legend">
+        <div style="border-color: var(--blue)"><b>L+R · 0–15 kHz</b><span>O áudio mono, que todo rádio ouve.</span></div>
+        <div style="border-color: var(--amber)"><b>Piloto · 19 kHz</b><span>Avisa o rádio de que a transmissão é estéreo.</span></div>
+        <div style="border-color: var(--cyan)"><b>L−R · 23–53 kHz</b><span>A diferença entre os canais, que vira o estéreo.</span></div>
+        <div style="border-color: var(--green)"><b>RDS · 57 kHz</b><span>Nome da rádio, música, hora e mais, em texto.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="telas">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Telas</span><h2>Um painel claro, feito para o operador</h2></div>
+      <p class="lead">Cada página reúne um assunto. As mudanças só vão ao ar quando você clica em Salvar e aplicar, e o que está no ar aparece sempre no rodapé da barra lateral.</p>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="Telas do SUNTX" id="tabs"></div>
+    <div class="viewer rv">
+      <div class="window" id="viewWin" title="Clique para ampliar">
+        <div class="bar"><i></i><i></i><i></i><span id="viewBar">SUNTX</span></div>
+        <img id="viewImg" src="img/live.webp" alt="" width="1440" height="900">
+      </div>
+      <div class="caption" id="viewCap" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="processador">
+  <div class="wrap">
+    <div class="head rv">
+      <div><span class="eyebrow">Processador de áudio</span><h2>Som de rádio grande, com presets prontos</h2></div>
+      <p class="lead">Opcional e desligado por padrão. Ligado, o áudio passa por uma cadeia completa antes do MPX, com medidores de redução de ganho ao vivo.</p>
+    </div>
+    <div class="chain rv" aria-label="Cadeia do processador">
+      <span>Filtro de 30 Hz</span><span>Rotador de fase</span><span>Realce estéreo</span><span>AGC de 2 bandas</span><span>Equalizador</span><span>Pré-ênfase</span><span>Compressor de 5 bandas</span><span>Brilho</span><span>Clipper de grave</span><span>Controle de agudos</span><span>Limitador look-ahead</span><span>Clipper final 4×</span>
+    </div>
+    <div class="presets rv">
+      <div class="preset" style="--c: var(--blue-hi)"><span class="tag">Equilibrado</span><h3>The Light v1</h3><p>Limpo e equilibrado, com grave firme e agudo aberto. Um bom ponto de partida para qualquer programação.</p><div class="eq" aria-hidden="true"><i style="height:62%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:55%"></i><i style="height:60%"></i><i style="height:66%"></i></div></div>
+      <div class="preset" style="--c: var(--amber)"><span class="tag">Pop e hits</span><h3>The POP v1</h3><p>Grave profundo e presente em 40–63 Hz, médio-grave limpo, agudo com ar em 8 kHz e estéreo natural.</p><div class="eq" aria-hidden="true"><i style="height:92%"></i><i style="height:74%"></i><i style="height:50%"></i><i style="height:52%"></i><i style="height:62%"></i><i style="height:72%"></i></div></div>
+      <div class="preset" style="--c: var(--red)"><span class="tag">Dance e eletrônica</span><h3>The Dance v1</h3><p>Grave bem cheio em 50–63 Hz, médio-grave mais contido e muita densidade para a pista.</p><div class="eq" aria-hidden="true"><i style="height:100%"></i><i style="height:84%"></i><i style="height:46%"></i><i style="height:50%"></i><i style="height:58%"></i><i style="height:64%"></i></div></div>
+      <div class="preset" style="--c: var(--green)"><span class="tag">Talk · News · Sports</span><h3>The News v1</h3><p>Voz nítida e aberta, sem ronco nem “boom” de microfone. Um expansor abaixa o ruído de fundo nas pausas da fala.</p><div class="eq" aria-hidden="true"><i style="height:30%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:76%"></i><i style="height:70%"></i><i style="height:62%"></i></div></div>
+    </div>
+    <p class="note rv">Medido no autoteste do próprio programa: o clipper final roda a 192 kHz e só apara os picos. A distorção fica cerca de 40 a 60 dB abaixo do sinal, usando menos de 10% de um núcleo da CPU.</p>
+  </div>
+</section>
+
+<section id="rds">
+  <div class="wrap split">
+    <div class="rv">
+      <span class="eyebrow">RDS</span>
+      <h2>O nome da música no rádio do ouvinte, sem digitar nada</h2>
+      <p class="lead">O SUNTX lê o “tocando agora” e monta o RadioText e o RT+ sozinho, com acentos do português. Quando a música muda, o texto novo espera o áudio chegar e vai ao ar junto com ele.</p>
+      <ul class="list">
+        <li><svg><use href="#i-check"/></svg><span><b>Rodízio do RadioText.</b> Música, slogan, clima e trânsito, cada item pelo seu tempo, na ordem que você escolher.</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>PS dinâmico ou fixo.</b> Nome da emissora, hora, clima e trânsito em páginas de 8 caracteres.</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>TA com um clique.</b> Anúncio de trânsito pelo painel ou pelo ícone da bandeja.</span></li>
+        <li><svg><use href="#i-check"/></svg><span><b>Confere a si mesmo.</b> O autoteste gera o MPX, demodula e decodifica o próprio RDS.</span></li>
+      </ul>
+    </div>
+    <div class="rv">
+      <table>
+        <thead><tr><th>Grupo</th><th>O que vai no ar</th></tr></thead>
+        <tbody>
+          <tr><td>0A</td><td>PS, TA, TP, PTY, música/fala, DI e lista AF</td></tr>
+          <tr><td>1A</td><td>ECC (código do país)</td></tr>
+          <tr><td>2A</td><td>RadioText de até 64 caracteres</td></tr>
+          <tr><td>3A + 11A</td><td>RT+ com artista e título separados</td></tr>
+          <tr><td>4A</td><td>Hora certa (CT) a cada minuto</td></tr>
+          <tr><td>10A</td><td>PTYN (opcional)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="comecar">
+  <div class="wrap">
+    <div class="rv" style="text-align:center">
+      <span class="eyebrow">Começar</span>
+      <h2>No ar em três passos</h2>
+      <p class="lead" style="margin:0 auto">O instalador já traz tudo o que o programa precisa, inclusive o FFmpeg. Não pede administrador nem instalação do .NET.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><div class="n">01</div><h3>Instale</h3><p>Baixe o instalador no GitHub e siga o assistente. Ele pode criar atalhos e já deixar o SUNTX iniciando com o Windows.</p></div>
+      <div class="step"><div class="n">02</div><h3>Escolha a entrada</h3><p>Cole o link do streaming da rádio ou escolha uma entrada da placa de som. Preencha PI, PS e o nome da cidade.</p></div>
+      <div class="step"><div class="n">03</div><h3>Ligue no transmissor</h3><p>Selecione a placa de saída a 192 kHz, ligue o cabo na entrada MPX do excitador e clique em Salvar e aplicar.</p></div>
+    </div>
+    <div class="req rv">
+      <div><b>Sistema</b>Windows 10 ou 11, 64 bits</div>
+      <div><b>Placa de saída</b>192 kHz para estéreo e RDS</div>
+      <div><b>Janela</b>Microsoft Edge WebView2 (já vem no Windows)</div>
+      <div><b>Internet</b>Para streaming, clima e trânsito</div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="rv" style="text-align:center"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+    <div class="faq rv">
+      <details id="novidades"><summary>O que mudou na versão 3.12?</summary><p>O preset The News v1 ficou mais nítido, com menos médio-grave “abafado”, mais presença e um expansor que abaixa o ruído de fundo nas pausas. O painel e o menu da bandeja agora podem ficar em português, inglês ou espanhol (Sistema e log → Idioma).</p></details>
+      <details><summary>O Windows mostrou “O Windows protegeu o computador”. É normal?</summary><p>Sim. O instalador não tem assinatura digital paga, então o SmartScreen avisa na primeira vez. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></details>
+      <details><summary>Preciso de uma placa de som especial?</summary><p>Para gerar o MPX com estéreo e RDS, a placa precisa trabalhar a 192 kHz, já que o RDS fica em 57 kHz. Muitas placas USB e internas aceitam; o comando <code>SUNTX.exe --dispositivos</code> lista quais aceitam 192 kHz no modo exclusivo. Se o seu transmissor tem codificador estéreo próprio, dá para mandar só o áudio L/R comum (piloto 0% e RDS desligado).</p></details>
+      <details><summary>Posso usar só o RDS, com outro gerador estéreo?</summary><p>Sim. O modo <b>Somente RDS</b> gera só a subportadora de 57 kHz, para ligar na entrada SCA/RDS de um excitador.</p></details>
+      <details><summary>Fechei a janela. A rádio saiu do ar?</summary><p>Não. Fechar a janela só esconde o painel: o SUNTX continua transmitindo no ícone perto do relógio. Para parar de verdade, use o botão Encerrar ou o menu do ícone.</p></details>
+      <details><summary>O áudio pode vir de uma mesa ou do software de automação?</summary><p>Sim. Em <b>Entrada</b>, escolha <b>Placa de som</b> e uma entrada do PC, ou “o que toca em…” uma saída, como a placa virtual onde a automação toca. O nome da música pode continuar vindo do streaming ou de um arquivo de texto.</p></details>
+      <details><summary>Quanto custa?</summary><p>O download do SUNTX é gratuito. Os dados de clima vêm do Open-Meteo, que é grátis para uso não comercial; o trânsito usa a sua própria chave do HERE ou do Google, ou o feed do Waze for Cities.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap rv">
+    <img class="icon" src="img/icon.png" alt="" width="76" height="76">
+    <h2>Coloque a sua rádio no ar com o SUNTX</h2>
+    <p class="lead">Baixe a versão mais recente na página de lançamentos do GitHub.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/suneaterdark/SUNTX/releases/latest"><svg><use href="#i-dl"/></svg>Baixar SUNTX 3.12.0</a>
+      <a class="btn btn-ghost" href="https://github.com/suneaterdark/SUNTX"><svg><use href="#i-gh"/></svg>Repositório</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="SUNTX" width="90" height="16">
+    <span>SUNTX 3.12.0 · RDS / MPX 192 kHz para Windows</span>
+    <span>O instalador inclui o <a href="https://ffmpeg.org">FFmpeg</a>, distribuído sob a licença GPL.</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Imagem ampliada"><img id="lbImg" alt=""></div>
+
+<script>
+const SCREENS = [
+  ['live', 'Ao vivo', 'Ao vivo', 'O que está indo para o ar agora, do jeito que aparece no rádio do ouvinte.', ['PS e RadioText no visor, com as etiquetas do RT+', 'Medidores de L, R e MPX em % de 75 kHz', 'Espectro do MPX de 0 a 96 kHz, em tempo real']],
+  ['proc', 'Processamento', 'Processamento', 'Escolha o preset e acompanhe a redução de ganho de cada estágio enquanto a rádio toca.', ['AGC, AGC de grave e as cinco bandas', 'Controle de agudos e limitador final', 'Quatro presets e o ajuste Mais/Menos']],
+  ['rt', 'RadioText e PS', 'RadioText e PS', 'Monte o texto que vai ao ar e a ordem do rodízio, vendo como vai ficar antes de salvar.', ['Modelo do RadioText com artista e título', 'Rodízio de música, slogan, clima e trânsito', 'Maiúsculas no PS, no RadioText ou nos dois']],
+  ['info', 'Clima e trânsito', 'Clima, trânsito e hora', 'Escolha a cidade uma vez e use clima, trânsito e hora no PS e no RadioText.', ['Previsão da hora atual, atualizada a cada 15 min', 'Trânsito por raio em volta da cidade', 'Campos como {temp}, {clima}, {max} e {cidade}']],
+  ['signal', 'Sinal e força', 'Sinal e força', 'Níveis de áudio, piloto e RDS, com a soma do desvio sempre à vista.', ['Injeção do RDS com aviso acima de 10%', 'Modo estéreo, mono ou somente RDS', 'Repetição reforçada dos dados do RDS']],
+  ['system', 'Sistema', 'Sistema e log', 'Idioma, inicialização com o Windows, senha do painel e acesso pela rede.', ['Painel em português, inglês ou espanhol', 'Senha que tranca o painel sem tirar do ar', 'Acesso pelo celular na rede local']],
+];
+const tabs = document.getElementById('tabs'), img = document.getElementById('viewImg'), cap = document.getElementById('viewCap'), bar = document.getElementById('viewBar');
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function show(i) {
+  const [id, , title, text, items] = SCREENS[i];
+  tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', k === i));
+  img.style.opacity = .25;
+  const n = new Image(); n.src = `img/${id}.webp`;
+  n.onload = () => { img.src = n.src; img.alt = `Tela ${title} do SUNTX`; img.style.opacity = 1; };
+  bar.textContent = `SUNTX · ${title}`;
+  cap.innerHTML = `<h3>${esc(title)}</h3><p>${esc(text)}</p><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+}
+SCREENS.forEach(([, label], i) => {
+  const b = document.createElement('button'); b.type = 'button'; b.role = 'tab'; b.textContent = label;
+  b.onclick = () => show(i); tabs.appendChild(b);
+});
+show(0);
+SCREENS.forEach(([id]) => { const p = new Image(); p.src = `img/${id}.webp`; });
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
+document.getElementById('viewWin').onclick = () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('on'); };
+document.querySelector('.hero .window').onclick = () => { lbImg.src = 'img/live.webp'; lb.classList.add('on'); };
+lb.onclick = () => lb.classList.remove('on');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
