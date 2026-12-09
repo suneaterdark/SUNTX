@@ -275,11 +275,11 @@ footer a { color: var(--muted); }
 
 <section class="hero">
   <div class="wrap">
-    <a class="pill" href="#novidades"><b>3.12</b> Painel em português, inglês e espanhol · preset de voz mais nítido</a>
+    <a class="pill" href="#novidades"><b>3.17</b> Trânsito grátis pela TomTom · presets mais nítidos · RDS mais rápido no celular</a>
     <h1>O sinal completo da sua FM, <em>gerado no Windows</em></h1>
     <p class="lead">O SUNTX gera o MPX estéreo a 192 kHz com piloto e RDS, coloca o nome da música no rádio do ouvinte sozinho e processa o áudio com presets prontos. Ligue a placa de som na entrada MPX do transmissor e pronto.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/suneaterdark/SUNTX/releases/latest"><svg><use href="#i-dl"/></svg>Baixar para Windows <small>v3.12.0</small></a>
+      <a class="btn btn-primary" href="https://github.com/suneaterdark/SUNTX/releases/latest"><svg><use href="#i-dl"/></svg>Baixar para Windows <small>v3.17.0</small></a>
       <a class="btn btn-ghost" href="https://github.com/suneaterdark/SUNTX"><svg><use href="#i-gh"/></svg>Ver no GitHub</a>
     </div>
     <div class="meta"><span>Download gratuito</span><span>Windows 10 e 11 · 64 bits</span><span>Instalador de 105 MB</span><span>Não precisa de administrador</span></div>
@@ -446,13 +446,13 @@ footer a { color: var(--muted); }
   <div class="wrap">
     <div class="rv" style="text-align:center"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes</h2></div>
     <div class="faq rv">
-      <details id="novidades"><summary>O que mudou na versão 3.12?</summary><p>O preset The News v1 ficou mais nítido, com menos médio-grave “abafado”, mais presença e um expansor que abaixa o ruído de fundo nas pausas. O painel e o menu da bandeja agora podem ficar em português, inglês ou espanhol (Sistema e log → Idioma).</p></details>
+      <details id="novidades"><summary>O que mudou nas versões 3.13 a 3.17?</summary><p>O trânsito agora pode vir da TomTom, de graça e sem cartão: uma consulta cobre a cidade toda e o SUNTX respeita a cota grátis sozinho. Os presets ficaram mais nítidos e presentes, sem abafar os agudos, e o processador não atrapalha mais o RDS. O RDS abre mais rápido no celular, e o PS pode mostrar a música tocando e nomes de emissora com mais de 8 letras, em rodízio.</p></details>
       <details><summary>O Windows mostrou “O Windows protegeu o computador”. É normal?</summary><p>Sim. O instalador não tem assinatura digital paga, então o SmartScreen avisa na primeira vez. Clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</p></details>
       <details><summary>Preciso de uma placa de som especial?</summary><p>Para gerar o MPX com estéreo e RDS, a placa precisa trabalhar a 192 kHz, já que o RDS fica em 57 kHz. Muitas placas USB e internas aceitam; o comando <code>SUNTX.exe --dispositivos</code> lista quais aceitam 192 kHz no modo exclusivo. Se o seu transmissor tem codificador estéreo próprio, dá para mandar só o áudio L/R comum (piloto 0% e RDS desligado).</p></details>
       <details><summary>Posso usar só o RDS, com outro gerador estéreo?</summary><p>Sim. O modo <b>Somente RDS</b> gera só a subportadora de 57 kHz, para ligar na entrada SCA/RDS de um excitador.</p></details>
       <details><summary>Fechei a janela. A rádio saiu do ar?</summary><p>Não. Fechar a janela só esconde o painel: o SUNTX continua transmitindo no ícone perto do relógio. Para parar de verdade, use o botão Encerrar ou o menu do ícone.</p></details>
       <details><summary>O áudio pode vir de uma mesa ou do software de automação?</summary><p>Sim. Em <b>Entrada</b>, escolha <b>Placa de som</b> e uma entrada do PC, ou “o que toca em…” uma saída, como a placa virtual onde a automação toca. O nome da música pode continuar vindo do streaming ou de um arquivo de texto.</p></details>
-      <details><summary>Quanto custa?</summary><p>O download do SUNTX é gratuito. Os dados de clima vêm do Open-Meteo, que é grátis para uso não comercial; o trânsito usa a sua própria chave do HERE ou do Google, ou o feed do Waze for Cities.</p></details>
+      <details><summary>Quanto custa?</summary><p>O download do SUNTX é gratuito. Os dados de clima vêm do Open-Meteo, que é grátis para uso não comercial; o trânsito usa a sua própria chave da TomTom (plano grátis, sem cartão), do HERE ou do Google.</p></details>
     </div>
   </div>
 </section>
@@ -463,7 +463,7 @@ footer a { color: var(--muted); }
     <h2>Coloque a sua rádio no ar com o SUNTX</h2>
     <p class="lead">Baixe a versão mais recente na página de lançamentos do GitHub.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/suneaterdark/SUNTX/releases/latest"><svg><use href="#i-dl"/></svg>Baixar SUNTX 3.12.0</a>
+      <a class="btn btn-primary" href="https://github.com/suneaterdark/SUNTX/releases/latest"><svg><use href="#i-dl"/></svg>Baixar SUNTX 3.17.0</a>
       <a class="btn btn-ghost" href="https://github.com/suneaterdark/SUNTX"><svg><use href="#i-gh"/></svg>Repositório</a>
     </div>
   </div>
@@ -474,7 +474,7 @@ footer a { color: var(--muted); }
 <footer>
   <div class="wrap">
     <img src="img/logo.png" alt="SUNTX" width="90" height="16">
-    <span>SUNTX 3.12.0 · RDS / MPX 192 kHz para Windows</span>
+    <span>SUNTX 3.17.0 · RDS / MPX 192 kHz para Windows</span>
     <span>O instalador inclui o <a href="https://ffmpeg.org">FFmpeg</a>, distribuído sob a licença GPL.</span>
   </div>
 </footer>

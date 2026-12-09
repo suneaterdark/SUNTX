@@ -20,7 +20,7 @@ O **SUNTX** gera o sinal composto **MPX a 192 kHz** (áudio estéreo, piloto de 
 
 ## Download
 
-**[⬇ Baixar a versão mais recente](https://github.com/suneaterdark/SUNTX/releases/latest)**: abra a Release e baixe o `SUNTX-Setup-3.12.0.exe`. Conheça o programa na [página do SUNTX](https://suneaterdark.com.br/suntx/).
+**[⬇ Baixar a versão mais recente](https://github.com/suneaterdark/SUNTX/releases/latest)**: abra a Release e baixe o `SUNTX-Setup-3.17.0.exe`. Conheça o programa na [página do SUNTX](https://suneaterdark.com.br/suntx/).
 
 - Instala só para o seu usuário, sem pedir administrador, e já traz o FFmpeg junto.
 - Rodar o instalador de novo atualiza o programa e mantém as configurações.
@@ -67,7 +67,7 @@ O **SUNTX** gera o sinal composto **MPX a 192 kHz** (áudio estéreo, piloto de 
 
 ## Começar
 
-1. Instale com o `SUNTX-Setup-3.12.0.exe`.
+1. Instale com o `SUNTX-Setup-3.17.0.exe`.
 2. Em **Entrada**, cole o link do streaming ou escolha uma entrada da placa de som.
 3. Em **Identificação RDS**, preencha PI, PS e PTY; em **Placa de som**, escolha a saída a 192 kHz.
 4. Ligue a placa na entrada MPX do excitador e clique em **Salvar e aplicar**.
