@@ -34,7 +34,7 @@ O **SUNTX** gera o sinal composto **MPX a 192 kHz** (áudio estéreo, piloto de 
 | **RDS** | PI, PS fixo ou dinâmico, PTY, TA/TP, música/fala, AF, hora certa (CT), ECC e PTYN, com repetição reforçada quando a música troca. |
 | **RadioText automático** | Nome da música vindo do streaming, de um arquivo de texto ou de um texto fixo, no RadioText e no RT+, sincronizado com o áudio. |
 | **Rodízio** | Música, slogan, clima e trânsito no RadioText; nome da emissora, hora, clima e trânsito no PS. |
-| **Clima, trânsito e hora** | Previsão da hora atual (Open-Meteo) e trânsito da cidade por raio (HERE, Waze for Cities ou Google). |
+| **Clima, trânsito e hora** | Previsão da hora atual (Open-Meteo) e trânsito da cidade por raio (HERE, TomTom ou Google). |
 | **Processador de áudio** | AGC de 2 bandas, equalizador, compressor de 5 bandas, controle de agudos, limitador look-ahead e clipper final sobreamostrado. |
 | **Streaming com reservas** | Buffer que se ajusta sozinho e links reserva com troca sem silêncio e volta automática ao principal. |
 | **Placa de som a 192 kHz** | Saída WASAPI exclusiva, gerada 200 ms à frente numa thread de áudio protegida. A placa também pode ser a entrada de áudio. |
